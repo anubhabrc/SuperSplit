@@ -19,4 +19,4 @@ const server = createServer(async (request, response) => {
     response.end('Page not found');
   }
 });
-server.listen(port, '127.0.0.1', () => console.log(`Super Split is running at http://127.0.0.1:${port}`));
+server.listen(port, '127.0.0.1', () => console.log(`SuperSplit is running at http://127.0.0.1:${port}`));

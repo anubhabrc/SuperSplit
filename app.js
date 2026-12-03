@@ -6,7 +6,7 @@
   if (config.qrImage) document.querySelector('#qr-image').src = config.qrImage;
   if (ready) {
     document.querySelector('#qr-caption').textContent = 'Open your camera. Scan to start.';
-    document.querySelector('#qr-image').alt = 'Scan to open Super Split on WhatsApp.';
+    document.querySelector('#qr-image').alt = 'Scan to open SuperSplit on WhatsApp.';
   }
   openButtons.forEach(button => button.addEventListener('click', () => {
     if (ready) window.open(config.whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -21,7 +21,7 @@
   const chats = {
     trip: { avatar: 'G', title: 'Goa trip', question: 'I paid ₹1,200 for dinner. Split it between the four of us.', answer: 'Got it. Dinner is ₹300 each.', item: 'Dinner', total: '₹1,200', detail: '/ 4 people' },
     home: { avatar: 'F', title: 'Flatmates', question: 'Paid ₹900 for groceries. Split between me, Aarav and Meera.', answer: 'Added to Flatmates. That’s ₹300 each.', item: 'Groceries', total: '₹900', detail: '/ 3 people' },
-    personal: { avatar: 'S', title: 'You & Super Split', question: 'How much do I owe from the Goa trip?', answer: 'You owe ₹300 for dinner in the Goa trip.', item: 'Goa trip', total: '₹300', detail: 'your share' }
+    personal: { avatar: 'S', title: 'You & SuperSplit', question: 'How much do I owe from the Goa trip?', answer: 'You owe ₹300 for dinner in the Goa trip.', item: 'Goa trip', total: '₹300', detail: 'your share' }
   };
   document.querySelectorAll('[data-chat]').forEach(button => {
     button.addEventListener('click', () => {

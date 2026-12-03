@@ -53,15 +53,41 @@
     </aside>
 
     <section class="left-column how-section" id="how-it-works" aria-labelledby="how-title">
-      <div class="section-heading"><span class="eyebrow">As simple as a message</span><h2 id="how-title">You talk.<br>The split makes sense.</h2><p>A quick preview of the idea.<br>Trips, flatmates, or just a chat with you.</p></div>
-      <div class="chat-demo">
-        <div class="chat-switcher" role="group" aria-label="Example conversation"><button type="button" class="chat-tab" data-chat="trip" aria-pressed="true">Goa trip</button><button type="button" class="chat-tab" data-chat="home" aria-pressed="false">Flatmates</button><button type="button" class="chat-tab" data-chat="personal" aria-pressed="false">Personal chat</button></div>
-        <div class="chat-window"><div class="chat-heading"><span class="chat-avatar" id="chat-avatar">G</span><div><strong id="chat-title">Goa trip</strong><span>Illustrative conversation</span></div><span class="chat-dots" aria-hidden="true">···</span></div><div class="chat-body" aria-live="polite"><div class="message message-you"><p id="chat-question">I paid ₹1,200 for dinner. Split it between the four of us.</p><span>You · 7:42 pm</span></div><div class="message message-bot"><span class="bot-name">SuperSplit</span><p id="chat-answer">Got it. Dinner is ₹300 each.</p><div class="split-summary" id="chat-summary"><span>Dinner</span><strong>₹1,200 <span>/ 4 people</span></strong></div><span>7:42 pm</span></div></div><div class="chat-input" aria-hidden="true"><span>A message is all it takes</span><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></div></div>
+      <div class="teach-block">
+        <span class="eyebrow">How SuperSplit works</span>
+        <h2 id="how-title">Different groups.<br>One easy chat.</h2>
+        <p class="teach-copy">Create a group. Then say who paid and how much.</p>
+        <div class="group-diagram diagram">
+          <p class="demo-caption" id="example-label">Choose an example group.</p>
+          <div class="group-picker" role="group" aria-labelledby="example-label">
+            <button class="group-choice" type="button" data-example="trip" aria-pressed="true" aria-controls="expense-example balance-example"><span class="group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-3 4 3 6 0s4 3 6 0 4 3 6 0M3 19c2-3 4 3 6 0s4 3 6 0 4 3 6 0M7 10a5 5 0 0 1 10 0M12 2v1M4 5l1 1m14-1-1 1"/></svg></span><span>Goa trip</span></button>
+            <button class="group-choice" type="button" data-example="home" aria-pressed="false" aria-controls="expense-example balance-example"><span class="group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg></span><span>Flatmates</span></button>
+            <button class="group-choice" type="button" data-example="dinner" aria-pressed="false" aria-controls="expense-example balance-example"><span class="group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6m3-6v6M3 3v5a3.5 3.5 0 0 0 7 0V3M6.5 12v9M19 3c-3 3-4 6-4 9h4m0-9v18"/></svg></span><span>Dinner plans</span></button>
+          </div>
+          <div class="expense-example" id="expense-example" aria-label="Example expense in Goa trip">
+            <div class="outgoing-message"><span class="message-author">You</span><p id="expense-message">Aarav paid ₹1,200 for dinner. Split it between the four of us.</p></div>
+            <div class="flow-connector" aria-hidden="true"></div>
+            <div class="expense-result">
+              <div class="result-heading"><span class="receipt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 7h6M9 11h6M9 15h3"/></svg></span><div><strong id="expense-item">Dinner</strong><span id="expense-payer">Paid by Aarav</span></div><span class="context-group" id="expense-group">Goa trip</span></div>
+              <div class="result-maths"><span id="expense-calculation">₹1,200 ÷ 4 people</span><strong><span id="expense-share">₹300</span> <span class="each-label">each</span></strong></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="simple-points"><div><span class="point-mark" aria-hidden="true">+</span><div><h3>Different plans. Different groups.</h3><p>Keep the trip separate from the rent.</p></div></div><div><span class="point-mark" aria-hidden="true">+</span><div><h3>Ask in your own words.</h3><p>“What do I owe?” works just fine.</p></div></div><div><span class="point-mark" aria-hidden="true">+</span><div><h3>A private view, too.</h3><p>Ask about your splits in a personal chat.</p></div></div></div>
+
+      <div class="teach-block teach-block-last">
+        <h3>Need a balance? Just ask.</h3>
+        <p class="teach-copy">Ask about any group in your personal chat.</p>
+        <div class="balance-diagram diagram" id="balance-example" aria-label="Example personal balance query about Goa trip">
+          <div class="personal-chat-label"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg><span>You &amp; SuperSplit</span><span>Personal chat</span></div>
+          <p class="balance-question" id="balance-question">What do I owe for the Goa trip?</p>
+          <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p id="balance-answer">You owe Aarav <strong>₹300</strong> for dinner.</p><span class="balance-group" id="balance-group">Goa trip</span></div></div>
+        </div>
+        <p class="example-status sr-only" id="example-status" role="status" aria-live="polite"></p>
+      </div>
+      <button class="button button-dark explainer-cta" type="button" data-scan-qr aria-controls="qr-target"><img src="assets/whatsapp.svg" width="20" height="20" alt="">Try SuperSplit</button>
     </section>
 
-    <section class="left-column closing-section"><h2>Less keeping score.<br>More making plans.</h2><button class="button button-dark" type="button" data-scan-qr aria-controls="qr-target">Meet SuperSplit</button></section>
     <footer class="left-column site-footer"><a class="wordmark" href="#intro"><img src="assets/people-circle.png" width="28" height="28" alt="">SuperSplit</a><span>Made for the things we share.</span></footer>
   </main>
 

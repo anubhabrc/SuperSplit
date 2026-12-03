@@ -48,25 +48,39 @@
     });
   });
 
-  const chats = {
-    trip: { avatar: 'G', title: 'Goa trip', question: 'I paid ₹1,200 for dinner. Split it between the four of us.', answer: 'Got it. Dinner is ₹300 each.', item: 'Dinner', total: '₹1,200', detail: '/ 4 people' },
-    home: { avatar: 'F', title: 'Flatmates', question: 'Paid ₹900 for groceries. Split between me, Aarav and Meera.', answer: 'Added to Flatmates. That’s ₹300 each.', item: 'Groceries', total: '₹900', detail: '/ 3 people' },
-    personal: { avatar: 'S', title: 'You & SuperSplit', question: 'How much do I owe from the Goa trip?', answer: 'You owe ₹300 for dinner in the Goa trip.', item: 'Goa trip', total: '₹300', detail: 'your share' }
+  // Both diagrams tell the same illustrative story. The named payer is
+  // someone other than the visitor, so the personal balance stays consistent.
+  const examples = {
+    trip: { group: 'Goa trip', item: 'Dinner', payer: 'Aarav', total: 1200, people: 4, peopleWord: 'four', question: 'What do I owe for the Goa trip?' },
+    home: { group: 'Flatmates', item: 'Groceries', payer: 'Meera', total: 900, people: 3, peopleWord: 'three', question: 'What do I owe my flatmates?' },
+    dinner: { group: 'Dinner plans', item: 'Dinner', payer: 'Aarav', total: 1500, people: 3, peopleWord: 'three', question: 'What do I owe for dinner?' }
   };
-  document.querySelectorAll('[data-chat]').forEach(button => {
-    button.addEventListener('click', () => {
-      const chat = chats[button.dataset.chat];
-      document.querySelectorAll('[data-chat]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
-      document.querySelector('#chat-avatar').textContent = chat.avatar;
-      document.querySelector('#chat-title').textContent = chat.title;
-      document.querySelector('#chat-question').textContent = chat.question;
-      document.querySelector('#chat-answer').textContent = chat.answer;
-      const item = document.createElement('span'); item.textContent = chat.item;
-      const total = document.createElement('strong'); total.textContent = chat.total + ' ';
-      const detail = document.createElement('span'); detail.textContent = chat.detail;
-      total.append(detail);
-      document.querySelector('#chat-summary').replaceChildren(item, total);
-    });
+  const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+  const exampleButtons = document.querySelectorAll('[data-example]');
+  const renderExample = key => {
+    const example = examples[key];
+    if (!example) return;
+    const total = currency.format(example.total);
+    const share = currency.format(example.total / example.people);
+    const item = example.item.toLowerCase();
+    exampleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.example === key)));
+    document.querySelector('#expense-example').setAttribute('aria-label', `Example expense in ${example.group}`);
+    document.querySelector('#balance-example').setAttribute('aria-label', `Example personal balance query about ${example.group}`);
+    document.querySelector('#expense-group').textContent = example.group;
+    document.querySelector('#expense-message').textContent = `${example.payer} paid ${total} for ${item}. Split it between the ${example.peopleWord} of us.`;
+    document.querySelector('#expense-item').textContent = example.item;
+    document.querySelector('#expense-payer').textContent = `Paid by ${example.payer}`;
+    document.querySelector('#expense-calculation').textContent = `${total} ÷ ${example.people} people`;
+    document.querySelector('#expense-share').textContent = share;
+    document.querySelector('#balance-question').textContent = example.question;
+    const amount = document.createElement('strong');
+    amount.textContent = share;
+    document.querySelector('#balance-answer').replaceChildren(`You owe ${example.payer} `, amount, ` for ${item}.`);
+    document.querySelector('#balance-group').textContent = example.group;
+    document.querySelector('#example-status').textContent = `${example.group} example selected. ${total} divided between ${example.people} people is ${share} each.`;
+  };
+  exampleButtons.forEach(button => {
+    button.addEventListener('click', () => renderExample(button.dataset.example));
   });
 
   if (matchMedia('(pointer: coarse)').matches) {

@@ -31,6 +31,7 @@ export class FishSchool {
         phase: random() * TAU,
         swimPhase: random() * TAU, previousSwimPhase: 0,
         individuality: .7 + random() * .6,
+        alarm: 0, alarmX: 0, alarmY: 0,
         desiredTurn: 0, desiredSpeed: speed
       };
     });
@@ -42,6 +43,7 @@ export class FishSchool {
     for (const f of this.fish) {
       f.x *= sx; f.previousX *= sx;
       f.y *= sy; f.previousY *= sy;
+      f.alarmX *= sx; f.alarmY *= sy;
     }
     this.pointer.x *= sx; this.pointer.targetX *= sx;
     this.pointer.y *= sy; this.pointer.targetY *= sy;
@@ -55,6 +57,17 @@ export class FishSchool {
   }
 
   clearPointer() { this.pointer.active = false; }
+
+  startle(x, y) {
+    const radius = Math.min(165, this.width * .36);
+    for (const f of this.fish) {
+      const alarm = Math.max(0, 1 - Math.hypot(f.x - x, f.y - y) / radius) ** .7;
+      if (alarm > f.alarm) {
+        f.alarm = alarm;
+        f.alarmX = x; f.alarmY = y;
+      }
+    }
+  }
 
   step(dt) {
     this.time += dt;
@@ -123,21 +136,30 @@ export class FishSchool {
       const fear = Math.max(0, 1 - distance / 115) ** 2 * p.strength;
       steerX += dx / distance * fear * 5;
       steerY += dy / distance * fear * 5;
+      // A tap is a brief startle, separate from gentle cursor avoidance.
+      // Remember its origin after release, then coast back to normal swimming.
+      let escapeX = f.x - f.alarmX, escapeY = f.y - f.alarmY;
+      const escapeDistance = Math.hypot(escapeX, escapeY);
+      if (escapeDistance < 1) { escapeX = Math.cos(f.heading); escapeY = Math.sin(f.heading); }
+      else { escapeX /= escapeDistance; escapeY /= escapeDistance; }
+      steerX += escapeX * f.alarm * 16;
+      steerY += escapeY * f.alarm * 16;
       const desiredHeading = Math.atan2(steerY, steerX);
-      const maxTurn = .7 + f.individuality * .3;
-      f.desiredTurn = clamp(angleDifference(desiredHeading, f.heading) * 1.7, -maxTurn, maxTurn);
-      f.desiredSpeed = f.cruiseSpeed * (.93 + Math.sin(this.time * .78 + f.phase) * .1 + fear * .5);
+      const maxTurn = .7 + f.individuality * .3 + f.alarm * 9;
+      f.desiredTurn = clamp(angleDifference(desiredHeading, f.heading) * (1.7 + f.alarm * 8), -maxTurn, maxTurn);
+      f.desiredSpeed = f.cruiseSpeed * (.93 + Math.sin(this.time * .78 + f.phase) * .1 + fear * .5 + f.alarm * 3.8);
     }
 
     for (const f of this.fish) {
       f.previousX = f.x; f.previousY = f.y;
       f.previousHeading = f.heading; f.previousSwimPhase = f.swimPhase;
-      f.turnRate += (f.desiredTurn - f.turnRate) * (1 - Math.exp(-dt * 2.4));
+      f.turnRate += (f.desiredTurn - f.turnRate) * (1 - Math.exp(-dt * (2.4 + f.alarm * 30)));
       f.heading += f.turnRate * dt;
-      f.speed += (f.desiredSpeed - f.speed) * (1 - Math.exp(-dt * 1.5));
+      f.speed += (f.desiredSpeed - f.speed) * (1 - Math.exp(-dt * (1.5 + f.alarm * 18)));
       f.x += Math.cos(f.heading) * f.speed * dt;
       f.y += Math.sin(f.heading) * f.speed * dt;
       f.swimPhase += (4 + f.speed * .037) * dt;
+      f.alarm *= Math.exp(-dt * 2.2);
     }
   }
 }

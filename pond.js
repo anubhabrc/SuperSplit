@@ -134,8 +134,9 @@ function locatePointer(event) {
 }
 panel.addEventListener('pointermove', locatePointer, { passive: true });
 panel.addEventListener('pointerdown', event => {
-  if (event.target.closest('button') || paused) return;
+  if (event.button !== 0 || event.target.closest('.qr-card, button') || paused) return;
   const point = locatePointer(event);
+  school.startle(point.x, point.y);
   ripples.push({ ...point, age: 0 });
   if (ripples.length > 6) ripples.shift();
 }, { passive: true });

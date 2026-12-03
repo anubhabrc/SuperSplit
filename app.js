@@ -65,7 +65,6 @@
     const item = example.item.toLowerCase();
     exampleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.example === key)));
     document.querySelector('#expense-example').setAttribute('aria-label', `Example expense in ${example.group}`);
-    document.querySelector('#balance-example').setAttribute('aria-label', `Example personal balance query about ${example.group}`);
     document.querySelector('#expense-group').textContent = example.group;
     document.querySelector('#expense-message').textContent = `${example.payer} paid ${total} for ${item}. Split it between the ${example.peopleWord} of us.`;
     document.querySelector('#expense-item').textContent = example.item;

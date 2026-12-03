@@ -1,4 +1,5 @@
 import { FishSchool } from './school.js';
+import { createFishSprites, FISH_ART } from './fish-art.js';
 
 // Pixel artwork, continuous positions: the sprites keep their blocky silhouettes
 // while the native-resolution canvas lets them glide and rotate between pixels.
@@ -8,7 +9,7 @@ const button = document.querySelector('#motion-toggle');
 const ctx = canvas.getContext('2d', { alpha: false });
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const STEP = 1 / 120;
-const ART_PIXEL = 1.65;
+const ART_PIXEL = FISH_ART.scale;
 const FRAME_COUNT = 32;
 const TAU = Math.PI * 2;
 let width = 1, height = 1, resolution = 1;
@@ -16,29 +17,7 @@ let school, water, frame = 0, previousTime = null, accumulator = 0;
 let paused = motionQuery.matches, inView = true;
 const ripples = [];
 
-function makeSprite(phase) {
-  const sprite = document.createElement('canvas');
-  sprite.width = 24; sprite.height = 14;
-  const spriteCtx = sprite.getContext('2d');
-  for (let py = 0; py < sprite.height; py++) {
-    for (let px = 0; px < sprite.width; px++) {
-      const x = px - 12, y = py - 7;
-      const bend = Math.sin(phase + x * .32) * Math.max(0, (3 - x) / 11) ** 2 * .9;
-      const dy = y - bend;
-      const half = x > 3 ? (7 - x) * .37 : x < -2 ? Math.max(.25, (x + 7) * .3) : 1.45;
-      const body = x >= -6 && x <= 7 && Math.abs(dy) <= half;
-      const tail = x < -5 && x >= -9 && Math.abs(dy) <= (-5 - x) * .7 + .3
-        && Math.abs(dy) >= Math.max(0, (-7 - x) * .8);
-      const fin = x > -2 && x < 1 && Math.abs(dy) < 2.1;
-      if (!body && !tail && !fin) continue;
-      spriteCtx.globalAlpha = body || tail ? 1 : .38;
-      spriteCtx.fillStyle = dy > .6 ? '#bfdfeb' : '#f0f6ef';
-      spriteCtx.fillRect(px, py, 1, 1);
-    }
-  }
-  return sprite;
-}
-const sprites = Array.from({ length: FRAME_COUNT }, (_, i) => makeSprite(i / FRAME_COUNT * TAU));
+const sprites = createFishSprites(FRAME_COUNT);
 
 function makeWater() {
   water = document.createElement('canvas');
@@ -105,9 +84,9 @@ function draw(alpha) {
     ctx.scale(ART_PIXEL * f.size, ART_PIXEL * f.size);
     // Blend adjacent tail poses instead of popping between animation frames.
     ctx.globalAlpha = f.opacity * (1 - mix) / (1 - f.opacity * mix);
-    ctx.drawImage(sprites[first], -12, -7);
+    ctx.drawImage(sprites[first], -FISH_ART.originX, -FISH_ART.originY);
     ctx.globalAlpha = f.opacity * mix;
-    ctx.drawImage(sprites[(first + 1) % FRAME_COUNT], -12, -7);
+    ctx.drawImage(sprites[(first + 1) % FRAME_COUNT], -FISH_ART.originX, -FISH_ART.originY);
     ctx.restore();
   }
   ctx.strokeStyle = '#d4edf2';

@@ -54,24 +54,20 @@
       <div class="teach-block">
         <span class="eyebrow">How SuperSplit works</span>
         <h2 id="how-title">Different groups.<br>One easy chat.</h2>
-        <p class="teach-copy">Say what you paid, choose who’s sharing, and confirm.</p>
-        <div class="group-diagram diagram">
-          <p class="demo-caption" id="example-label">Choose an example group.</p>
-          <div class="group-picker" role="group" aria-labelledby="example-label">
-            <button class="group-choice" type="button" data-example="trip" aria-pressed="true" aria-controls="expense-example"><span class="group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2-3 4 3 6 0s4 3 6 0 4 3 6 0M3 19c2-3 4 3 6 0s4 3 6 0 4 3 6 0M7 10a5 5 0 0 1 10 0M12 2v1M4 5l1 1m14-1-1 1"/></svg></span><span>Goa trip</span></button>
-            <button class="group-choice" type="button" data-example="home" aria-pressed="false" aria-controls="expense-example"><span class="group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg></span><span>Flatmates</span></button>
-            <button class="group-choice" type="button" data-example="dinner" aria-pressed="false" aria-controls="expense-example"><span class="group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6m3-6v6M3 3v5a3.5 3.5 0 0 0 7 0V3M6.5 12v9M19 3c-3 3-4 6-4 9h4m0-9v18"/></svg></span><span>Dinner plans</span></button>
+        <p class="teach-copy">Just mention the group. We’ll keep the splits separate.</p>
+        <div class="chat-thread diagram" id="group-chat" aria-label="Example conversation managing three groups in one chat">
+          <div class="chat-thread-heading"><img src="assets/people-circle.png" width="24" height="24" alt=""><span>You &amp; SuperSplit</span><span>Example chat</span></div>
+          <div class="chat-exchange">
+            <p class="balance-question">Goa trip: paid ₹1,200 for dinner. Split with Aarav, Meera and Dev.</p>
+            <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>Added to <strong>Goa trip.</strong></p><div class="chat-split-line"><span>₹1,200 ÷ 4 people</span><strong>₹300 each</strong></div></div></div>
           </div>
-          <div class="expense-example" id="expense-example" aria-label="Example expense in Goa trip">
-            <div class="outgoing-message"><span class="message-author">You</span><p id="expense-message">Goa trip: paid ₹1,200 for dinner. Split with Aarav, Meera, and Dev.</p></div>
-            <div class="flow-connector" aria-hidden="true"></div>
-            <div class="expense-result">
-              <div class="split-review-heading"><span><img src="assets/people-circle.png" width="20" height="20" alt="">SuperSplit</span><span id="split-state">Review split</span></div>
-              <div class="result-heading"><span class="receipt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 7h6M9 11h6M9 15h3"/></svg></span><div><strong id="expense-item">Dinner</strong><span>You paid</span></div><span class="context-group" id="expense-group">Goa trip</span></div>
-              <div class="result-maths"><span id="expense-calculation">₹1,200 ÷ 4 people</span><strong><span id="expense-share">₹300</span> <span class="each-label">each</span></strong></div>
-              <div class="split-actions"><button class="demo-button demo-button-confirm" id="demo-confirm" type="button" aria-controls="demo-confirmation">Confirm split</button><button class="demo-button demo-button-secondary" id="demo-secondary" type="button" aria-controls="demo-confirmation">Cancel</button></div>
-            </div>
-            <div class="balance-reply demo-confirmation" id="demo-confirmation" hidden><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p id="demo-confirmation-copy"></p></div></div>
+          <div class="chat-exchange">
+            <p class="balance-question">Add ₹900 for groceries to Flatmates. Split between me, Aarav and Meera.</p>
+            <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>Added to <strong>Flatmates.</strong></p><div class="chat-split-line"><span>₹900 ÷ 3 people</span><strong>₹300 each</strong></div></div></div>
+          </div>
+          <div class="chat-exchange">
+            <p class="balance-question">Dinner plans: I paid ₹1,500. Split with Aarav and Meera.</p>
+            <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>Added to <strong>Dinner plans.</strong></p><div class="chat-split-line"><span>₹1,500 ÷ 3 people</span><strong>₹500 each</strong></div></div></div>
           </div>
         </div>
       </div>
@@ -88,7 +84,6 @@
             <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>In Flatmates, you owe:</p><dl class="balance-people"><div><dt>Aarav</dt><dd>₹1,500</dd></div><div><dt>Meera</dt><dd>₹700</dd></div><div class="balance-total"><dt>Total</dt><dd>₹2,200</dd></div></dl><span class="balance-group">Flatmates</span></div></div>
           </div>
         </div>
-        <p class="example-status sr-only" id="example-status" role="status" aria-live="polite"></p>
       </div>
       <button class="button button-dark explainer-cta" type="button" data-scan-qr aria-controls="qr-target"><img src="assets/whatsapp.svg" width="20" height="20" alt="">Try SuperSplit</button>
     </section>

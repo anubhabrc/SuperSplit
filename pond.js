@@ -5,7 +5,6 @@ import { createFishSprites, FISH_ART } from './fish-art.js';
 // while the native-resolution canvas lets them glide and rotate between pixels.
 const panel = document.querySelector('.pond-panel');
 const canvas = document.querySelector('#pond');
-const button = document.querySelector('#motion-toggle');
 const ctx = canvas.getContext('2d', { alpha: false });
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const STEP = 1 / 120;
@@ -121,9 +120,6 @@ function animate(now) {
 }
 
 function syncMotion() {
-  button.setAttribute('aria-pressed', String(paused));
-  button.setAttribute('aria-label', paused ? 'Play fish animation' : 'Pause fish animation');
-  button.querySelector('.sr-only').textContent = paused ? 'Play animation' : 'Pause animation';
   panel.dataset.motion = paused ? 'paused' : 'playing';
   if (frame) cancelAnimationFrame(frame);
   frame = 0; previousTime = null;
@@ -146,8 +142,7 @@ panel.addEventListener('pointerdown', event => {
 panel.addEventListener('pointerleave', () => school.clearPointer());
 panel.addEventListener('pointerup', event => { if (event.pointerType !== 'mouse') school.clearPointer(); });
 panel.addEventListener('pointercancel', () => school.clearPointer());
-button.addEventListener('click', () => { paused = !paused; school.clearPointer(); syncMotion(); });
-motionQuery.addEventListener('change', event => { paused = event.matches; syncMotion(); });
+motionQuery.addEventListener('change', event => { paused = event.matches; school.clearPointer(); syncMotion(); });
 document.addEventListener('visibilitychange', syncMotion);
 new ResizeObserver(measure).observe(panel);
 new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; syncMotion(); }).observe(panel);

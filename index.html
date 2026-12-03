@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Shared expenses, without another app. Meet the SuperSplit WhatsApp concept.">
-  <title>SuperSplit — Split bills. Stay friends.</title>
+  <title>SuperSplit — Splitting bills, super easy.</title>
   <link rel="icon" type="image/svg+xml" href="assets/split.svg">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
   <script src="pond.js" type="module"></script>
@@ -23,10 +24,10 @@
     <section class="left-column hero" id="intro" tabindex="-1" aria-labelledby="hero-title">
       <div class="hero-body">
         <div class="whatsapp-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.2 7.4c-.6.7-.7 1.5-.2 2.6 1 2.5 3.1 4.5 5.7 5.1 1 .3 1.9-.2 2.2-1.1l-2.3-1.4-.9 1c-1.8-.7-3-1.9-3.6-3.4l.9-1-1.2-2Z"/></svg><span>Right here. On WhatsApp.</span></div>
-        <h1 id="hero-title">Split bills.<br>Stay friends.</h1>
-        <p class="hero-copy">Keep track of shared expenses.<br>Just send a message on WhatsApp.</p>
+        <h1 id="hero-title"><span>Splitting bills,</span><span>Super easy!!!</span></h1>
+        <p class="hero-copy">Keep track of expenses across groups.<br>Just chat naturally.</p>
         <div class="hero-actions">
-          <button class="button button-dark" type="button" data-open-whatsapp>Try SuperSplit <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.2 7.4c-.6.7-.7 1.5-.2 2.6 1 2.5 3.1 4.5 5.7 5.1 1 .3 1.9-.2 2.2-1.1l-2.3-1.4-.9 1c-1.8-.7-3-1.9-3.6-3.4l.9-1-1.2-2Z"/></svg></button>
+          <button class="button button-dark" type="button" data-scan-qr aria-controls="qr-target">Try SuperSplit <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.2 7.4c-.6.7-.7 1.5-.2 2.6 1 2.5 3.1 4.5 5.7 5.1 1 .3 1.9-.2 2.2-1.1l-2.3-1.4-.9 1c-1.8-.7-3-1.9-3.6-3.4l.9-1-1.2-2Z"/></svg></button>
         </div>
         <p class="hero-note">No new app. No spreadsheets.</p>
       </div>
@@ -40,9 +41,15 @@
       <div class="scan-block">
         <div class="qr-card">
           <div class="qr-card-heading"><img src="assets/split.svg" width="23" height="23" alt=""><span>SuperSplit</span></div>
-          <img class="qr-image" id="qr-image" src="assets/qr-preview.svg" width="220" height="220" alt="Dummy SuperSplit QR code. The WhatsApp link is not connected yet.">
-          <p>Scan. Say hi. That's it.</p>
-          <span class="qr-card-subtitle">Your next split starts on WhatsApp.</span>
+          <div class="qr-target" id="qr-target" tabindex="-1" aria-label="SuperSplit QR code" aria-describedby="scan-guidance qr-caption">
+            <img class="qr-image" id="qr-image" src="assets/qr-preview.svg" width="232" height="232" alt="Dummy SuperSplit QR code. The WhatsApp link is not connected yet.">
+            <span class="scan-corner scan-corner--tl" aria-hidden="true"></span>
+            <span class="scan-corner scan-corner--tr" aria-hidden="true"></span>
+            <span class="scan-corner scan-corner--bl" aria-hidden="true"></span>
+            <span class="scan-corner scan-corner--br" aria-hidden="true"></span>
+          </div>
+          <p id="scan-guidance" role="status" aria-live="polite">Scan. Say hi. That's it.</p>
+          <span class="qr-card-subtitle" id="qr-subtitle">Your next split starts on WhatsApp.</span>
         </div>
         <span class="preview-label" id="qr-caption">Preview QR · WhatsApp link coming soon</span>
       </div>
@@ -58,10 +65,9 @@
       <div class="simple-points"><div><span class="point-mark" aria-hidden="true">+</span><div><h3>Different plans. Different groups.</h3><p>Keep the trip separate from the rent.</p></div></div><div><span class="point-mark" aria-hidden="true">+</span><div><h3>Ask in your own words.</h3><p>“What do I owe?” works just fine.</p></div></div><div><span class="point-mark" aria-hidden="true">+</span><div><h3>A private view, too.</h3><p>Ask about your splits in a personal chat.</p></div></div></div>
     </section>
 
-    <section class="left-column closing-section"><h2>Less keeping score.<br>More making plans.</h2><button class="button button-dark" type="button" data-open-whatsapp>Meet SuperSplit</button><p class="closing-note">A frontend preview. The WhatsApp experience is not connected yet.</p></section>
+    <section class="left-column closing-section"><h2>Less keeping score.<br>More making plans.</h2><button class="button button-dark" type="button" data-scan-qr aria-controls="qr-target">Meet SuperSplit</button><p class="closing-note">A frontend preview. The WhatsApp experience is not connected yet.</p></section>
     <footer class="left-column site-footer"><a class="wordmark" href="#intro">SuperSplit</a><span>Made for the things we share.</span></footer>
   </main>
 
-  <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Close preview message" data-close-dialog>×</button><div class="dialog-mark"><img src="assets/split.svg" width="32" height="32" alt=""></div><span class="eyebrow">You're looking at a preview</span><h2 id="dialog-title">The chat is coming.</h2><p>The WhatsApp link is a placeholder for now. This is where you'll open SuperSplit when it's connected.</p><button class="button button-dark" type="button" data-close-dialog>Got it</button></dialog>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # SuperSplit
 
-A simple white landing page with a fixed blue pixel-fish pond and a QR card. The left half scrolls while the right panel stays fixed. On phones, the pond sits below the short introduction in the normal page flow.
+A clean white landing page with locally hosted Geist typography, a fixed blue pixel-fish pond, and a dark smoky-glass QR card. The left half scrolls while the right panel stays fixed. On phones, the pond sits below the short introduction in the normal page flow.
 
 ## Run locally
 
@@ -19,20 +19,21 @@ Open [http://127.0.0.1:5173](http://127.0.0.1:5173). No installation, dependenci
 - `school.js` — individual swimming dynamics: gradual turns, momentum, neighbour alignment, separation, and smooth pointer/touch avoidance.
 - `app.js` — conversation examples and preview buttons.
 - `config.js` — WhatsApp destination and QR image path.
-- `assets/qr-preview.svg` — a real QR that encodes **preview text**, not a phone number or website.
+- `assets/qr-preview.svg` — a light-on-transparent QR that encodes **preview text**, not a phone number or website.
+- `assets/fonts/` — locally hosted Geist variable webfonts and their SIL Open Font License.
 - `scripts/serve.mjs` — a local server with caching disabled while developing.
 
 The repository contains the current pixel-pond frontend. Earlier local design explorations and generated previews are excluded from version control.
 
 ## QR and WhatsApp
 
-The QR is deliberately a dummy, as requested. The “Try SuperSplit” buttons display a preview message and do not open WhatsApp yet.
+The QR is deliberately a dummy, as requested. “Try SuperSplit” focuses the QR, updates the scan instruction, and briefly pulses four corner brackets. On phones it scrolls the pond into view first. The cue restarts on repeated clicks and uses a static highlight for reduced-motion preferences. The camera instruction stays visible after the pulse finishes. It does not open a popup or send a message.
 
-When the real destination is ready, set `whatsappUrl` in `config.js` to the `https://wa.me/…` link and replace the QR SVG with a code encoding that exact URL. Both changes are necessary. Point `qrImage` to the replacement SVG if its filename changes.
+When the real destination is ready, set `whatsappUrl` in `config.js` to the `https://wa.me/…` link and replace the QR SVG with a code encoding that exact URL. Both changes are necessary. Point `qrImage` to the replacement SVG if its filename changes. The current smoky glass uses light modules on a transparent background; preserve a clean quiet zone and sufficient contrast when replacing the code. The buttons continue to guide visitors to the QR.
 
 ## Art direction
 
-The supplied split-screen recording informs the layout. The second recording informs the blue-and-white circling fish composition. The animation is original procedural code, with no video, image download, or external library. Fish move away from a mouse pointer or touch, then drift back into the school. The QR remains on a stable white card above the animation.
+The supplied split-screen recording informs the layout. The second recording informs the blue-and-white circling fish composition. The animation is original procedural code, with no video, image download, or external library. Fish move away from a mouse pointer or touch, then drift back into the school. The QR sits on dark translucent glass with a live backdrop blur. A small part of the school can roam through the centre, so the fish remain softly visible beneath the smoky material.
 
 The left side is a first-pass content scaffold. Its switchable conversations illustrate group expenses and personal queries; they are not connected to a backend.
 
@@ -48,3 +49,7 @@ npm test
 ```
 
 The frontend has no backend, live WhatsApp integration, storage, or payment functionality.
+
+## Typography
+
+Geist is self-hosted from the [Google Fonts distribution](https://fonts.google.com/specimen/Geist). Its SIL Open Font License is included at `assets/fonts/OFL.txt`; the original licence source is [google/fonts](https://github.com/google/fonts/blob/main/ofl/geist/OFL.txt). Font files load locally, with no Google Fonts request at runtime.

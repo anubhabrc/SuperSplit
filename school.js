@@ -13,9 +13,10 @@ export class FishSchool {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       return seed / 4294967296;
     };
-    this.fish = Array.from({ length: count }, () => {
+    this.fish = Array.from({ length: count }, (_, index) => {
       const a = random() * TAU;
-      const radius = .76 + random() * .33;
+      const roaming = index % 8 === 0;
+      const radius = roaming ? .32 + random() * .42 : .76 + random() * .33;
       const x = width * (.5 + Math.cos(a) * .4 * radius);
       const y = height * (.5 + Math.sin(a) * .35 * radius);
       const heading = Math.atan2(Math.cos(a) * height, -Math.sin(a) * width);
@@ -24,6 +25,7 @@ export class FishSchool {
         x, y, previousX: x, previousY: y,
         heading, previousHeading: heading, turnRate: 0,
         speed, cruiseSpeed: speed,
+        roaming,
         size: .76 + random() * .46,
         opacity: .4 + random() * .52,
         phase: random() * TAU,
@@ -102,10 +104,12 @@ export class FishSchool {
       const nx = (f.x - centerX) / (this.width * .405);
       const ny = (f.y - centerY) / (this.height * .365);
       const radius = Math.max(.01, Math.hypot(nx, ny));
-      steerX += -ny / radius * .48;
-      steerY += nx / radius * .48;
+      const current = f.roaming ? .22 : .48;
+      steerX += -ny / radius * current;
+      steerY += nx / radius * current;
       // A wide, soft bank lets shoals stretch, separate, and rejoin.
-      const bank = radius > 1.08 ? -(radius - 1.08) * 2 : radius < .56 ? (.56 - radius) * 1.5 : 0;
+      const innerBank = f.roaming ? .22 : .56;
+      const bank = radius > 1.08 ? -(radius - 1.08) * 2 : radius < innerBank ? (innerBank - radius) * 1.5 : 0;
       steerX += nx / radius * bank;
       steerY += ny / radius * bank;
       const margin = Math.min(76, this.width * .18);

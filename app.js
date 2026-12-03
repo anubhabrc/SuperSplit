@@ -1,21 +1,41 @@
 (() => {
   const config = window.SUPER_SPLIT || {};
-  const dialog = document.querySelector('#preview-dialog');
-  const openButtons = document.querySelectorAll('[data-open-whatsapp]');
+  const panel = document.querySelector('.pond-panel');
+  const target = document.querySelector('#qr-target');
+  const scanBlock = document.querySelector('.scan-block');
+  const guidance = document.querySelector('#scan-guidance');
+  const subtitle = document.querySelector('#qr-subtitle');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let resetTimer;
+  let pulseFrame;
   const ready = typeof config.whatsappUrl === 'string' && /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(config.whatsappUrl);
   if (config.qrImage) document.querySelector('#qr-image').src = config.qrImage;
   if (ready) {
     document.querySelector('#qr-caption').textContent = 'Open your camera. Scan to start.';
     document.querySelector('#qr-image').alt = 'Scan to open SuperSplit on WhatsApp.';
   }
-  openButtons.forEach(button => button.addEventListener('click', () => {
-    if (ready) window.open(config.whatsappUrl, '_blank', 'noopener,noreferrer');
-    else dialog.showModal();
-  }));
-  document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => dialog.close()));
-  dialog.addEventListener('click', event => {
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+
+  document.querySelectorAll('[data-scan-qr]').forEach(button => {
+    button.addEventListener('click', () => {
+      clearTimeout(resetTimer);
+      cancelAnimationFrame(pulseFrame);
+      if (getComputedStyle(panel).position !== 'fixed') {
+        panel.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      }
+      target.focus({ preventScroll: true });
+      guidance.textContent = 'Scan with your phone camera';
+      subtitle.textContent = 'Point your camera at the code above.';
+      scanBlock.classList.remove('is-scanning');
+      // Restart the finite cue on repeated clicks without a forced layout read.
+      pulseFrame = requestAnimationFrame(() => {
+        pulseFrame = requestAnimationFrame(() => {
+          scanBlock.classList.add('is-scanning');
+          resetTimer = setTimeout(() => {
+            scanBlock.classList.remove('is-scanning');
+          }, 7600);
+        });
+      });
+    });
   });
 
   const chats = {

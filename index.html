@@ -54,7 +54,7 @@
       <div class="teach-block">
         <span class="eyebrow">How SuperSplit works</span>
         <h2 id="how-title">Different groups.<br>One easy chat.</h2>
-        <p class="teach-copy">Create a group. Then say who paid and how much.</p>
+        <p class="teach-copy">Say what you paid, choose who’s sharing, and confirm.</p>
         <div class="group-diagram diagram">
           <p class="demo-caption" id="example-label">Choose an example group.</p>
           <div class="group-picker" role="group" aria-labelledby="example-label">
@@ -63,12 +63,15 @@
             <button class="group-choice" type="button" data-example="dinner" aria-pressed="false" aria-controls="expense-example"><span class="group-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6m3-6v6M3 3v5a3.5 3.5 0 0 0 7 0V3M6.5 12v9M19 3c-3 3-4 6-4 9h4m0-9v18"/></svg></span><span>Dinner plans</span></button>
           </div>
           <div class="expense-example" id="expense-example" aria-label="Example expense in Goa trip">
-            <div class="outgoing-message"><span class="message-author">You</span><p id="expense-message">Aarav paid ₹1,200 for dinner. Split it between the four of us.</p></div>
+            <div class="outgoing-message"><span class="message-author">You</span><p id="expense-message">Goa trip: paid ₹1,200 for dinner. Split with Aarav, Meera, and Dev.</p></div>
             <div class="flow-connector" aria-hidden="true"></div>
             <div class="expense-result">
-              <div class="result-heading"><span class="receipt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 7h6M9 11h6M9 15h3"/></svg></span><div><strong id="expense-item">Dinner</strong><span id="expense-payer">Paid by Aarav</span></div><span class="context-group" id="expense-group">Goa trip</span></div>
+              <div class="split-review-heading"><span><img src="assets/people-circle.png" width="20" height="20" alt="">SuperSplit</span><span id="split-state">Review split</span></div>
+              <div class="result-heading"><span class="receipt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 7h6M9 11h6M9 15h3"/></svg></span><div><strong id="expense-item">Dinner</strong><span>You paid</span></div><span class="context-group" id="expense-group">Goa trip</span></div>
               <div class="result-maths"><span id="expense-calculation">₹1,200 ÷ 4 people</span><strong><span id="expense-share">₹300</span> <span class="each-label">each</span></strong></div>
+              <div class="split-actions"><button class="demo-button demo-button-confirm" id="demo-confirm" type="button" aria-controls="demo-confirmation">Confirm split</button><button class="demo-button demo-button-secondary" id="demo-secondary" type="button" aria-controls="demo-confirmation">Cancel</button></div>
             </div>
+            <div class="balance-reply demo-confirmation" id="demo-confirmation" hidden><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p id="demo-confirmation-copy"></p></div></div>
           </div>
         </div>
       </div>

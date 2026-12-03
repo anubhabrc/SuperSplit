@@ -59,7 +59,7 @@ export class FishSchool {
   clearPointer() { this.pointer.active = false; }
 
   startle(x, y) {
-    const radius = Math.min(165, this.width * .36);
+    const radius = Math.min(150, this.width * .34);
     for (const f of this.fish) {
       const alarm = Math.max(0, 1 - Math.hypot(f.x - x, f.y - y) / radius) ** .7;
       if (alarm > f.alarm) {
@@ -142,24 +142,24 @@ export class FishSchool {
       const escapeDistance = Math.hypot(escapeX, escapeY);
       if (escapeDistance < 1) { escapeX = Math.cos(f.heading); escapeY = Math.sin(f.heading); }
       else { escapeX /= escapeDistance; escapeY /= escapeDistance; }
-      steerX += escapeX * f.alarm * 16;
-      steerY += escapeY * f.alarm * 16;
+      steerX += escapeX * f.alarm * 12;
+      steerY += escapeY * f.alarm * 12;
       const desiredHeading = Math.atan2(steerY, steerX);
-      const maxTurn = .7 + f.individuality * .3 + f.alarm * 9;
-      f.desiredTurn = clamp(angleDifference(desiredHeading, f.heading) * (1.7 + f.alarm * 8), -maxTurn, maxTurn);
-      f.desiredSpeed = f.cruiseSpeed * (.93 + Math.sin(this.time * .78 + f.phase) * .1 + fear * .5 + f.alarm * 3.8);
+      const maxTurn = .7 + f.individuality * .3 + f.alarm * 6;
+      f.desiredTurn = clamp(angleDifference(desiredHeading, f.heading) * (1.7 + f.alarm * 6), -maxTurn, maxTurn);
+      f.desiredSpeed = f.cruiseSpeed * (.93 + Math.sin(this.time * .78 + f.phase) * .1 + fear * .5 + f.alarm * 2.5);
     }
 
     for (const f of this.fish) {
       f.previousX = f.x; f.previousY = f.y;
       f.previousHeading = f.heading; f.previousSwimPhase = f.swimPhase;
-      f.turnRate += (f.desiredTurn - f.turnRate) * (1 - Math.exp(-dt * (2.4 + f.alarm * 30)));
+      f.turnRate += (f.desiredTurn - f.turnRate) * (1 - Math.exp(-dt * (2.4 + f.alarm * 24)));
       f.heading += f.turnRate * dt;
-      f.speed += (f.desiredSpeed - f.speed) * (1 - Math.exp(-dt * (1.5 + f.alarm * 18)));
+      f.speed += (f.desiredSpeed - f.speed) * (1 - Math.exp(-dt * (1.5 + f.alarm * 15)));
       f.x += Math.cos(f.heading) * f.speed * dt;
       f.y += Math.sin(f.heading) * f.speed * dt;
       f.swimPhase += (4 + f.speed * .037) * dt;
-      f.alarm *= Math.exp(-dt * 2.2);
+      f.alarm *= Math.exp(-dt * 2.5);
     }
   }
 }

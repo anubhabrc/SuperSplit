@@ -54,7 +54,6 @@ button svg { pointer-events: none; }
 .button-dark:hover { background: #353535; box-shadow: 0 4px 12px #17332512; }
 .button:active { transform: translateY(1px); }
 .button svg { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; stroke: none; }
-.hero-note { font-size: 13px; color: #888; margin-top: 14px; letter-spacing: -.01em; }
 
 .pond-panel { position: fixed; inset: 14px 14px 14px calc(50% + 2px); overflow: hidden; isolation: isolate; border-radius: 20px; background: var(--blue); color: #f0f7f8; touch-action: pan-y; }
 .pond-panel canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; z-index: -2; pointer-events: none; }

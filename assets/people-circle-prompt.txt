@@ -1,0 +1,7 @@
+Tool: built-in image_gen (edit / transparent background extraction)
+Output: people-circle.png, 1254 × 1254 RGBA with transparent background.
+Reference: the user-supplied screenshot of the circular six-person mark.
+The source screenshot was not copied into the repository.
+
+Prompt:
+Edit / background extraction for a website logo. Edit target: the supplied browser screenshot. Extract ONLY the small white six-person circle symbol in the centre of the large black image panel on the LEFT of the Pinterest page, not the unrelated designs on the right. Faithfully clean up that exact symbol at high resolution: SIX rounded, solid human silhouettes with heads, outstretched joined arms and separated short legs, arranged facing one another in an upright circular formation. Preserve the original perspective, arrangement, proportions and negative spaces. Do not redesign it as generic stick figures or add an enclosing ring. Remove the browser UI, all text, the black rectangular background, and every other element. Render the isolated logo in solid BLACK on genuine transparent alpha, centred in a square with about 8% clear padding. Crisp smooth edges, flat monochrome silhouette, no texture, no gradients, no shadows, no text. Large high-resolution cutout suitable for a sharp website logo.

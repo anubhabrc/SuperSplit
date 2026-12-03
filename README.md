@@ -13,7 +13,8 @@ Open [http://127.0.0.1:5173](http://127.0.0.1:5173). No installation, dependenci
 ## Files
 
 - `index.html` — page content, QR card, and sample WhatsApp conversations.
-- `styles.css` — split layout and responsive styling.
+- `styles.css` — split layout, restrained black headline typography, and responsive styling.
+- `assets/people-circle.png` — 1,254px transparent six-person logo cutout, cleaned from the supplied screenshot using the built-in image tool; `assets/people-circle-prompt.txt` records the edit brief.
 - `pond.js` — native-resolution Canvas renderer with interpolated motion, water grain, and ripples.
 - `fish-art.js` — detailed top-down silver-fish sprites: rounded snouts, small eyes, gill lines, shaded scales, fin rays, and forked tails.
 - `school.js` — individual swimming dynamics: gradual turns, momentum, neighbour alignment, separation, and smooth pointer/touch avoidance.

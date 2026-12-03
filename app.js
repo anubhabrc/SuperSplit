@@ -4,7 +4,6 @@
   const target = document.querySelector('#qr-target');
   const scanBlock = document.querySelector('.scan-block');
   const guidance = document.querySelector('#scan-guidance');
-  const subtitle = document.querySelector('#qr-subtitle');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let resetTimer;
   let pulseFrame;
@@ -24,7 +23,6 @@
       }
       target.focus({ preventScroll: true });
       guidance.textContent = 'Scan with your phone camera';
-      subtitle.textContent = 'Point your camera at the code above.';
       scanBlock.classList.remove('is-scanning');
       // Restart on repeat clicks. On phones, wait until the QR is visible so
       // the short shake is not spent while the page is still scrolling.

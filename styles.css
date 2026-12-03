@@ -15,7 +15,7 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 :root {
-  --ink: #1c2823;
+  --ink: #181818;
   --muted: #68746d;
   --line: #e9eeea;
   --green: #285f49;
@@ -40,28 +40,24 @@ button svg { pointer-events: none; }
 
 .site-header { height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 23px; font-weight: 620; letter-spacing: -.055em; line-height: 1.2; text-decoration: none; }
-.wordmark img { width: 26px; height: 26px; }
-.nav-link { font-size: 14px; font-weight: 450; text-decoration: none; color: #68746d; transition: color 160ms; }
-.nav-link:hover { color: var(--ink); }
+.wordmark img { width: 42px; height: 42px; filter: brightness(0); }
 .hero { min-height: calc(100svh - 100px); display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(68px, 10.5vh, 120px); padding-bottom: 34px; }
 .hero-body { padding-bottom: 64px; }
-.whatsapp-label { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 450; color: var(--green); letter-spacing: -.015em; margin-bottom: 25px; }
-.whatsapp-label svg { width: 17px; height: 17px; fill: currentColor; stroke: none; }
-.hero h1 { font-size: clamp(48px, 5.15vw, 80px); font-weight: 510; letter-spacing: -.058em; line-height: 1.085; }
+.whatsapp-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 450; color: #555; letter-spacing: -.01em; line-height: 1.4; margin-bottom: 12px; }
+.whatsapp-label svg { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+.hero h1 { font-size: clamp(48px, 5.15vw, 80px); font-family: inherit; font-weight: 400; letter-spacing: -.025em; line-height: 1.13; color: #111; }
 .hero h1 span { display: block; white-space: nowrap; }
-.hero h1 span:first-child { font-size: .82em; font-weight: 470; line-height: 1.2; }
-.hero h1 span + span { color: #244c3b; margin-top: 7px; }
-.hero-copy { color: #637068; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.7; letter-spacing: -.025em; margin-top: 28px; }
+.hero h1 span:first-child { font-size: .82em; font-weight: 400; line-height: 1.2; }
+.hero h1 span + span { color: #111; margin-top: 7px; }
+.hero-copy { color: #666; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.7; letter-spacing: -.025em; margin-top: 28px; }
 .hero-copy span { display: block; }
 .hero-actions { margin-top: 32px; }
 .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 11px; border: 1px solid transparent; border-radius: 11px; padding: 14px 22px; font-size: 15px; font-weight: 520; letter-spacing: -.015em; text-decoration: none; line-height: 1.4; transition: background 180ms, transform 180ms, box-shadow 180ms; }
-.button-dark { background: #21392e; color: #fff; border-color: #193226; box-shadow: inset 0 1px 0 #ffffff12, 0 2px 4px #1733250b; }
-.button-dark:hover { background: #2b4e3b; box-shadow: 0 4px 12px #17332512; }
+.button-dark { background: #202020; color: #fff; border-color: #202020; box-shadow: inset 0 1px 0 #ffffff12, 0 2px 4px #1733250b; }
+.button-dark:hover { background: #353535; box-shadow: 0 4px 12px #17332512; }
 .button:active { transform: translateY(1px); }
 .button svg { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; stroke: none; }
-.hero-note { font-size: 13px; color: #879087; margin-top: 14px; letter-spacing: -.01em; }
-.hero-bottom { display: flex; justify-content: space-between; align-items: end; gap: 16px; color: #8a938b; font-size: 12px; line-height: 1.6; letter-spacing: -.01em; }
-.hero-bottom a { text-decoration: none; border-bottom: 1px solid #dce3dc; padding-bottom: 3px; }
+.hero-note { font-size: 13px; color: #888; margin-top: 14px; letter-spacing: -.01em; }
 
 .pond-panel { position: fixed; inset: 14px 14px 14px calc(50% + 2px); overflow: hidden; isolation: isolate; border-radius: 20px; background: var(--blue); color: #f0f7f8; touch-action: pan-y; }
 .pond-panel canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; z-index: -2; pointer-events: none; }
@@ -84,13 +80,13 @@ button svg { pointer-events: none; }
   transition: border-color 350ms, box-shadow 350ms;
 }
 .qr-card-heading { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 19px; font-weight: 570; letter-spacing: -.045em; }
-.qr-card-heading img { width: 22px; height: 22px; filter: brightness(0) invert(1); opacity: .9; }
+.qr-card-heading img { width: 32px; height: 32px; filter: brightness(0) invert(1); opacity: .9; }
 .qr-target { position: relative; width: 232px; height: 232px; max-width: 100%; margin: 25px auto 23px; border-radius: 8px; }
 .is-scanning .qr-target { animation: qr-nudge 480ms cubic-bezier(.36,.07,.19,.97) 1 both; }
 .qr-target:focus { outline: none; }
 .qr-image { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 .qr-card p { font-size: 16px; font-weight: 500; letter-spacing: -.025em; line-height: 1.5; }
-.qr-card-subtitle { display: block; font-size: 12px; font-weight: 400; letter-spacing: -.015em; color: #b4c2cb; margin-top: 7px; line-height: 1.6; }
+.qr-card-subtitle { display: block; text-wrap: balance; font-size: 12px; font-weight: 400; letter-spacing: -.015em; color: #b4c2cb; margin-top: 7px; line-height: 1.6; }
 .scan-corner { position: absolute; width: 25px; height: 25px; border: solid #e8fff1; border-width: 0; opacity: 0; pointer-events: none; filter: drop-shadow(0 0 5px #c0ead947); }
 .scan-corner--tl { left: 0; top: 0; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 6px; --scan-x: -5px; --scan-y: -5px; }
 .scan-corner--tr { right: 0; top: 0; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 6px; --scan-x: 5px; --scan-y: -5px; }
@@ -150,6 +146,7 @@ button svg { pointer-events: none; }
 .closing-section .button { margin-top: 28px; }
 .site-footer { padding-top: 28px; padding-bottom: 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; }
 .site-footer::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
+.site-footer .wordmark img { width: 28px; height: 28px; }
 .site-footer .wordmark { font-size: 16px; letter-spacing: -.04em; }
 .site-footer > span { font-size: 11px; color: #9ba68e; }
 
@@ -163,7 +160,6 @@ button svg { pointer-events: none; }
   .hero { min-height: calc(100svh - 90px); }
   .hero h1 { font-size: clamp(42px, 5.2vw, 54px); }
   .hero-copy { font-size: 16px; }
-  .nav-link { font-size: 13px; }
   .qr-card { width: 274px; padding: 25px 21px 26px; }
   .qr-target { width: 224px; height: 224px; }
   .qr-card p { font-size: 15px; }
@@ -178,14 +174,13 @@ button svg { pointer-events: none; }
   .left-column { width: 100%; }
   .site-header { height: 88px; }
   .wordmark { font-size: 22px; }
-  .nav-link { font-size: 13px; }
+  .wordmark img { width: 38px; height: 38px; }
   .hero { min-height: auto; padding-top: 49px; padding-bottom: 36px; }
-  .hero h1 { font-size: clamp(38px, 11.8vw, 62px); letter-spacing: -.055em; }
+  .hero h1 { font-size: clamp(38px, 11.8vw, 62px); letter-spacing: -.025em; }
   .hero-body { padding-bottom: 42px; }
   .hero-copy { font-size: 17px; margin-top: 25px; }
   .hero-actions { margin-top: 27px; }
-  .hero-bottom { display: none; }
-  .whatsapp-label { margin-bottom: 24px; }
+  .whatsapp-label { margin-bottom: 12px; }
   .button { min-height: 53px; font-size: 15px; }
   .pond-panel { position: relative; inset: auto; margin: 0 12px; width: calc(100% - 24px); height: 692px; max-height: 90svh; min-height: 590px; border-radius: 20px; }
   .pond-bottom { inset: auto 22px 22px; }
@@ -207,7 +202,6 @@ button svg { pointer-events: none; }
 @media (max-width: 360px) {
   :root { --gutter: 24px; }
   .wordmark { font-size: 21px; gap: 7px; }
-  .nav-link { font-size: 12px; }
   .hero-copy { font-size: 16px; }
   .qr-card { width: 260px; padding-inline: 19px; }
   .qr-target { width: 220px; height: 220px; }

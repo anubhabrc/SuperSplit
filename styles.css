@@ -47,7 +47,7 @@ button svg { pointer-events: none; }
 .hero h1 span { display: block; white-space: nowrap; }
 .hero h1 span:first-child { font-size: 1em; font-weight: inherit; line-height: inherit; }
 .hero h1 span + span { color: #111; margin-top: 0; }
-.hero-copy { max-width: 440px; color: #666; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.65; letter-spacing: -.015em; margin-top: 24px; text-wrap: balance; }
+.hero-copy { max-width: 25.5em; color: #666; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.45; letter-spacing: -.015em; margin-top: 24px; }
 .hero-actions { margin-top: 28px; }
 .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 11px; border: 1px solid transparent; border-radius: 11px; padding: 14px 22px; font-size: 15px; font-weight: 520; letter-spacing: -.015em; text-decoration: none; line-height: 1.4; transition: background 180ms, transform 180ms, box-shadow 180ms; }
 .button-dark { background: #202020; color: #fff; border-color: #202020; box-shadow: inset 0 1px 0 #ffffff12, 0 2px 4px #1733250b; }

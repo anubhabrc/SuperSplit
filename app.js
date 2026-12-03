@@ -48,12 +48,12 @@
     });
   });
 
-  // Both diagrams tell the same illustrative story. The named payer is
-  // someone other than the visitor, so the personal balance stays consistent.
+  // The group picker changes only the expense illustration. The personal
+  // chat below shows separate, whole-group balance examples.
   const examples = {
-    trip: { group: 'Goa trip', item: 'Dinner', payer: 'Aarav', total: 1200, people: 4, peopleWord: 'four', question: 'What do I owe for the Goa trip?' },
-    home: { group: 'Flatmates', item: 'Groceries', payer: 'Meera', total: 900, people: 3, peopleWord: 'three', question: 'What do I owe my flatmates?' },
-    dinner: { group: 'Dinner plans', item: 'Dinner', payer: 'Aarav', total: 1500, people: 3, peopleWord: 'three', question: 'What do I owe for dinner?' }
+    trip: { group: 'Goa trip', item: 'Dinner', payer: 'Aarav', total: 1200, people: 4, peopleWord: 'four' },
+    home: { group: 'Flatmates', item: 'Groceries', payer: 'Meera', total: 900, people: 3, peopleWord: 'three' },
+    dinner: { group: 'Dinner plans', item: 'Dinner', payer: 'Aarav', total: 1500, people: 3, peopleWord: 'three' }
   };
   const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
   const exampleButtons = document.querySelectorAll('[data-example]');
@@ -71,11 +71,6 @@
     document.querySelector('#expense-payer').textContent = `Paid by ${example.payer}`;
     document.querySelector('#expense-calculation').textContent = `${total} ÷ ${example.people} people`;
     document.querySelector('#expense-share').textContent = share;
-    document.querySelector('#balance-question').textContent = example.question;
-    const amount = document.createElement('strong');
-    amount.textContent = share;
-    document.querySelector('#balance-answer').replaceChildren(`You owe ${example.payer} `, amount, ` for ${item}.`);
-    document.querySelector('#balance-group').textContent = example.group;
     document.querySelector('#example-status').textContent = `${example.group} example selected. ${total} divided between ${example.people} people is ${share} each.`;
   };
   exampleButtons.forEach(button => {

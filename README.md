@@ -18,7 +18,8 @@ Open [http://127.0.0.1:5173](http://127.0.0.1:5173). No installation, dependenci
 - `pond.js` — native-resolution Canvas renderer with interpolated motion, water grain, and ripples.
 - `fish-art.js` — detailed top-down silver-fish sprites: rounded snouts, small eyes, gill lines, shaded scales, fin rays, and forked tails.
 - `school.js` — individual swimming dynamics: gradual turns, momentum, neighbour alignment, separation, and smooth pointer/touch avoidance.
-- `app.js` — conversation examples and QR scan guidance.
+- `app.js` — QR scan guidance.
+- `smooth-scroll.js` — dependency-free wheel/trackpad smoothing using the supplied response, multiplier, step cap, and settling threshold; native keyboard, touch, nested scrolling, zoom, and reduced-motion behavior are preserved.
 - `assets/whatsapp.svg` — the canonical WhatsApp glyph from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/whatsapp.svg), also used inline in the badge and button.
 - `config.js` — WhatsApp destination and QR image path.
 - `assets/qr-preview.svg` — a light-on-transparent QR that encodes **preview text**, not a phone number or website.
@@ -42,6 +43,10 @@ The lower left side teaches three things through two compact code-native diagram
 Use `FISH_ART.scale` and the anatomy/palette in `fish-art.js` to change the fish. The sprites are drawn on a 96 × 48 pixel grid. Use the `makeWater()` palette in `pond.js` to change the water. Adjust population, swimming speed, and steering in `school.js`. Fish follow a loose current and react to one another; their positions are not assigned to fixed circular paths. The simulation advances at 120 Hz, with interpolated rendering and blended tail poses so it stays smooth across display refresh rates. Resizing preserves the school instead of restarting it.
 
 There is no on-page pause control. Reduced-motion preferences start the fish still and replace the QR shake and pulse with a static highlight. Rendering stops in background tabs and when the pond is offscreen.
+
+## Scrolling
+
+The page mounts `smooth-scroll.js` once as an ES module. It adapts the supplied React component to this buildless site with no framework or library. Global CSS scrolling is `auto` so it does not compete with the animation. Keyboard, touch/pointer input, and resize stop wheel momentum; nested scroll containers and zoom/horizontal gestures stay native. Reduced-motion preferences disable the interceptor immediately, including when changed while the page is open. The QR button retains its explicit native scroll-into-view on phones.
 
 ## Checks
 

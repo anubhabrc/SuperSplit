@@ -1,4 +1,13 @@
 (() => {
+  const favicon = document.querySelector('#site-favicon');
+  const lightModeFavicon = favicon.getAttribute('href');
+  const darkMode = matchMedia('(prefers-color-scheme: dark)');
+  const updateFavicon = () => {
+    favicon.href = darkMode.matches ? favicon.dataset.darkModeHref : lightModeFavicon;
+  };
+  updateFavicon();
+  darkMode.addEventListener('change', updateFavicon);
+
   const config = window.SUPER_SPLIT || {};
   const panel = document.querySelector('.pond-panel');
   const target = document.querySelector('#qr-target');

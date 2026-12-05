@@ -51,39 +51,105 @@
       <div class="pond-bottom"><span class="pond-hint" id="pond-hint">A little room to swim.<br>Move your cursor through the water.</span></div>
     </aside>
 
-    <section class="left-column how-section" id="how-it-works" aria-labelledby="how-title">
+    <section class="left-column how-section" id="how-it-works" aria-label="How SuperSplit works">
       <div class="teach-block">
         <span class="eyebrow">How SuperSplit works</span>
+        <h2>Start with a hi.</h2>
+        <div class="diagram" id="getting-started-chat" role="group" aria-label="Example chat creating a group">
+          <div class="chat-header"><img src="assets/people-circle.png" width="22" height="22" alt=""><span>You &amp; SuperSplit</span><span>Example chat</span></div>
+          <ol class="chat-messages" role="list">
+            <li class="chat-message chat-message--outgoing">
+              <p class="chat-bubble"><span class="sr-only">You: </span>Hi!</p>
+            </li>
+            <li class="chat-message chat-message--incoming">
+              <img class="chat-avatar" src="assets/people-circle.png" width="20" height="20" alt="">
+              <p class="chat-bubble"><span class="sr-only">SuperSplit: </span>Hey! To create a group, tell me its name and which WhatsApp contacts to add.</p>
+            </li>
+            <li class="chat-message chat-message--outgoing">
+              <p class="chat-bubble"><span class="sr-only">You: </span>Goa trip with Aarav, Meera and Dev.</p>
+            </li>
+            <li class="chat-message chat-message--incoming">
+              <img class="chat-avatar" src="assets/people-circle.png" width="20" height="20" alt="">
+              <p class="chat-bubble"><span class="sr-only">SuperSplit: </span>Should I create <strong>Goa trip</strong> with Aarav, Meera and Dev?</p>
+            </li>
+            <li class="chat-message chat-message--outgoing">
+              <p class="chat-bubble"><span class="sr-only">You: </span>Yes, go ahead.</p>
+            </li>
+            <li class="chat-message chat-message--incoming">
+              <img class="chat-avatar" src="assets/people-circle.png" width="20" height="20" alt="">
+              <p class="chat-bubble"><span class="sr-only">SuperSplit: </span><strong>Goa trip is ready.</strong> I added you, Aarav, Meera and Dev.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="teach-block">
         <h2 id="how-title">Different groups.<br>One easy chat.</h2>
         <p class="teach-copy">Just mention the group. We’ll keep the splits separate.</p>
-        <div class="chat-thread diagram" id="group-chat" aria-label="Example conversation managing three groups in one chat">
-          <div class="chat-thread-heading"><img src="assets/people-circle.png" width="24" height="24" alt=""><span>You &amp; SuperSplit</span><span>Example chat</span></div>
-          <div class="chat-exchange">
-            <p class="balance-question">Goa trip: paid ₹1,200 for dinner. Split with Aarav, Meera and Dev.</p>
-            <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>Added to <strong>Goa trip.</strong></p><div class="chat-split-line"><span>₹1,200 ÷ 4 people</span><strong>₹300 each</strong></div></div></div>
-          </div>
-          <div class="chat-exchange">
-            <p class="balance-question">Add ₹900 for groceries to Flatmates. Split between me, Aarav and Meera.</p>
-            <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>Added to <strong>Flatmates.</strong></p><div class="chat-split-line"><span>₹900 ÷ 3 people</span><strong>₹300 each</strong></div></div></div>
-          </div>
-          <div class="chat-exchange">
-            <p class="balance-question">Dinner plans: I paid ₹1,500. Split with Aarav and Meera.</p>
-            <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>Added to <strong>Dinner plans.</strong></p><div class="chat-split-line"><span>₹1,500 ÷ 3 people</span><strong>₹500 each</strong></div></div></div>
-          </div>
+        <div class="diagram" id="group-chat" role="group" aria-label="Example chat managing three groups">
+          <div class="chat-header"><img src="assets/people-circle.png" width="22" height="22" alt=""><span>You &amp; SuperSplit</span><span>Example chat</span></div>
+          <ol class="chat-messages" role="list">
+            <li class="chat-message chat-message--outgoing">
+              <p class="chat-bubble"><span class="sr-only">You: </span>Goa trip: paid ₹1,200 for dinner. Split with Aarav, Meera and Dev.</p>
+            </li>
+            <li class="chat-message chat-message--incoming">
+              <img class="chat-avatar" src="assets/people-circle.png" width="20" height="20" alt="">
+              <p class="chat-bubble"><span class="sr-only">SuperSplit: </span>Added to Goa trip. <strong>₹300 each.</strong></p>
+            </li>
+            <li class="chat-message chat-message--outgoing">
+              <p class="chat-bubble"><span class="sr-only">You: </span>Add ₹900 for groceries to Flatmates. Split between me, Aarav and Meera.</p>
+            </li>
+            <li class="chat-message chat-message--incoming">
+              <img class="chat-avatar" src="assets/people-circle.png" width="20" height="20" alt="">
+              <p class="chat-bubble"><span class="sr-only">SuperSplit: </span>Added to Flatmates. <strong>₹300 each.</strong></p>
+            </li>
+            <li class="chat-message chat-message--outgoing">
+              <p class="chat-bubble"><span class="sr-only">You: </span>Dinner plans: I paid ₹1,500. Split with Aarav and Meera.</p>
+            </li>
+            <li class="chat-message chat-message--incoming">
+              <img class="chat-avatar" src="assets/people-circle.png" width="20" height="20" alt="">
+              <p class="chat-bubble"><span class="sr-only">SuperSplit: </span>Added to Dinner plans. <strong>₹500 each.</strong></p>
+            </li>
+          </ol>
         </div>
       </div>
 
       <div class="teach-block teach-block-last">
-        <h3>Need a balance? Just ask.</h3>
+        <h2>Need a balance? Just ask.</h2>
         <p class="teach-copy">Ask about any group in your personal chat.</p>
-        <div class="balance-diagram diagram" id="balance-example" aria-label="Example personal chat with balances across groups">
-          <div class="personal-chat-label"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg><span>You &amp; SuperSplit</span><span>Personal chat</span></div>
-          <p class="balance-question">What do I owe for the whole Goa trip?</p>
-          <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>For the whole trip, you owe:</p><dl class="balance-people"><div><dt>Aarav</dt><dd>₹2,000</dd></div><div><dt>Meera</dt><dd>₹3,000</dd></div><div><dt>Dev</dt><dd>₹2,000</dd></div><div class="balance-total"><dt>Total</dt><dd>₹7,000</dd></div></dl><span class="balance-group">Goa trip</span></div></div>
-          <div class="balance-exchange">
-            <p class="balance-question">And in Flatmates?</p>
-            <div class="balance-reply"><img src="assets/people-circle.png" width="24" height="24" alt=""><div><span>SuperSplit</span><p>In Flatmates, you owe:</p><dl class="balance-people"><div><dt>Aarav</dt><dd>₹1,500</dd></div><div><dt>Meera</dt><dd>₹700</dd></div><div class="balance-total"><dt>Total</dt><dd>₹2,200</dd></div></dl><span class="balance-group">Flatmates</span></div></div>
-          </div>
+        <div class="diagram" id="balance-example" role="group" aria-label="Example personal chat with balances across groups">
+          <div class="chat-header"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8"/></svg><span>You &amp; SuperSplit</span><span>Personal chat</span></div>
+          <ol class="chat-messages" role="list">
+            <li class="chat-message chat-message--outgoing">
+              <p class="chat-bubble"><span class="sr-only">You: </span>What do I owe for the whole Goa trip?</p>
+            </li>
+            <li class="chat-message chat-message--incoming">
+              <img class="chat-avatar" src="assets/people-circle.png" width="20" height="20" alt="">
+              <div class="chat-bubble balance-breakdown">
+                <p><span class="sr-only">SuperSplit: </span><strong>Goa trip</strong> · What you owe</p>
+                <dl class="balance-people">
+                  <div><dt>Aarav</dt><dd>₹2,000</dd></div>
+                  <div><dt>Meera</dt><dd>₹3,000</dd></div>
+                  <div><dt>Dev</dt><dd>₹2,000</dd></div>
+                  <div class="balance-total"><dt>Total</dt><dd>₹7,000</dd></div>
+                </dl>
+              </div>
+            </li>
+            <li class="chat-message chat-message--outgoing">
+              <p class="chat-bubble"><span class="sr-only">You: </span>And in Flatmates?</p>
+            </li>
+            <li class="chat-message chat-message--incoming">
+              <img class="chat-avatar" src="assets/people-circle.png" width="20" height="20" alt="">
+              <div class="chat-bubble balance-breakdown">
+                <p><span class="sr-only">SuperSplit: </span><strong>Flatmates</strong> · What you owe</p>
+                <dl class="balance-people">
+                  <div><dt>Aarav</dt><dd>₹1,500</dd></div>
+                  <div><dt>Meera</dt><dd>₹700</dd></div>
+                  <div class="balance-total"><dt>Total</dt><dd>₹2,200</dd></div>
+                </dl>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
       <button class="button button-dark explainer-cta" type="button" data-scan-qr aria-controls="qr-target"><img src="assets/whatsapp.svg" width="20" height="20" alt="">Try SuperSplit</button>

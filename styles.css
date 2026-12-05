@@ -45,8 +45,7 @@ button svg { pointer-events: none; }
 .hero-body { padding-bottom: 64px; }
 .hero h1 { font-size: clamp(44px, 4.22vw, 64px); font-family: inherit; font-weight: 550; letter-spacing: -.045em; line-height: 1.12; color: #111; }
 .hero h1 span { display: block; white-space: nowrap; }
-.hero h1 span:first-child { font-size: 1em; font-weight: inherit; line-height: inherit; }
-.hero h1 span + span { color: #111; margin-top: 0; }
+.hero h1 span + span { font-size: .92em; }
 .hero-copy { max-width: 25.5em; color: #666; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.45; letter-spacing: -.015em; margin-top: 24px; }
 .hero-actions { margin-top: 28px; }
 .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 11px; border: 1px solid transparent; border-radius: 11px; padding: 14px 22px; font-size: 15px; font-weight: 520; letter-spacing: -.015em; text-decoration: none; line-height: 1.4; transition: background 180ms, transform 180ms, box-shadow 180ms; }
@@ -124,6 +123,12 @@ button svg { pointer-events: none; }
 .chat-bubble { max-width: 88%; min-width: 0; padding: 7px 11px; border: 1px solid #dedfe2; border-radius: 10px 10px 10px 3px; background: #fff; font-size: 15px; line-height: 1.4; letter-spacing: -.015em; overflow-wrap: anywhere; }
 .chat-message--outgoing .chat-bubble { border-color: #e2e4e7; border-radius: 10px 10px 3px 10px; background: #f0f1f3; }
 .chat-bubble strong { font-weight: 600; }
+.contact-share { width: 176px; }
+.contact-share-label { color: #555f59; font-size: 12px; font-weight: 550; }
+.contact-cards { list-style: none; padding: 0; margin: 4px 0 0; font-size: 14px; }
+.contact-cards li { display: flex; align-items: center; gap: 8px; padding-block: 4px; }
+.contact-cards li + li { border-top: 1px solid #dfe3e0; }
+.contact-initial { display: grid; flex-shrink: 0; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #dce5df; color: #355646; font-size: 11px; font-weight: 600; }
 .balance-breakdown { width: 280px; }
 .balance-people { display: grid; gap: 2px; margin: 5px 0 0; font-size: 14px; }
 .balance-people > div { display: flex; justify-content: space-between; gap: 12px; }
